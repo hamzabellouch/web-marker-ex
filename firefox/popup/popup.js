@@ -174,7 +174,11 @@ document.addEventListener('DOMContentLoaded', async () => {
       pill.className = 'wm-card-pill';
       pill.style.backgroundColor = h.color;
       pill.style.color = h.textColor || '#111827';
-      pill.innerHTML = `<span class="wm-card-dot" style="background-color: ${h.textColor || '#111827'}"></span> ${h.tag || 'Highlight'}`;
+      const dot = document.createElement('span');
+      dot.className = 'wm-card-dot';
+      dot.style.backgroundColor = h.textColor || '#111827';
+      pill.appendChild(dot);
+      pill.appendChild(document.createTextNode(` ${h.tag || 'Highlight'}`));
       header.appendChild(pill);
 
       const delBtn = document.createElement('button');
@@ -238,25 +242,29 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // Delete single highlight
   async function deleteSingleHighlight(id) {
+    let handledByContent = false;
     if (currentTab && currentTab.id) {
       try {
         await chrome.tabs.sendMessage(currentTab.id, {
           action: 'DELETE_HIGHLIGHT',
           id: id
         });
+        handledByContent = true;
       } catch (e) {
-        // Fallback
+        // Fallback to direct storage update when content script is unavailable
       }
     }
 
-    try {
-      const url = new URL(currentTab.url);
-      const pageKey = 'wm_page_' + url.origin + url.pathname;
-      const stored = await chrome.storage.local.get(pageKey);
-      const list = stored[pageKey] || [];
-      const updated = list.filter(h => h.id !== id);
-      await chrome.storage.local.set({ [pageKey]: updated });
-    } catch (e) {}
+    if (!handledByContent && currentTab && currentTab.url) {
+      try {
+        const url = new URL(currentTab.url);
+        const pageKey = 'wm_page_' + url.origin + url.pathname;
+        const stored = await chrome.storage.local.get(pageKey);
+        const list = stored[pageKey] || [];
+        const updated = list.filter(h => h.id !== id);
+        await chrome.storage.local.set({ [pageKey]: updated });
+      } catch (e) {}
+    }
 
     await loadPageHighlights();
   }
@@ -307,7 +315,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     a.href = blobUrl;
     a.download = `highlights-${Date.now()}.md`;
     a.click();
-    URL.revokeObjectURL(blobUrl);
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
   });
 
   // Initial load

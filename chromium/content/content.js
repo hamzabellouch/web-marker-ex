@@ -55,11 +55,13 @@
     { name: 'Purple', hex: '#a855f7' }
   ];
   const PEN_DOCK_COLORS = [
-    { id: 1, name: 'Pink',           color: '#f472b6', text: '#111827' },
-    { id: 2, name: 'Vibrant Yellow', color: '#ffff54', text: '#111827' },
-    { id: 3, name: 'Pastel Yellow',  color: '#fef08a', text: '#111827' },
-    { id: 4, name: 'Peach',          color: '#fed7aa', text: '#111827' },
-    { id: 5, name: 'Mint Green',     color: '#bbf7d0', text: '#111827' }
+    { id: 1, name: 'Red',    color: '#ef4444', text: '#ffffff' },
+    { id: 2, name: 'Orange', color: '#f97316', text: '#111827' },
+    { id: 3, name: 'Yellow', color: '#eab308', text: '#111827' },
+    { id: 4, name: 'Green',  color: '#22c55e', text: '#111827' },
+    { id: 5, name: 'Cyan',   color: '#06b6d4', text: '#111827' },
+    { id: 6, name: 'Blue',   color: '#3b82f6', text: '#ffffff' },
+    { id: 7, name: 'Purple', color: '#a855f7', text: '#ffffff' }
   ];
 
   // Active state
@@ -434,10 +436,46 @@
       align-items: center;
       background: #181a20;
       border: 1px solid #2e333d;
-      border-radius: 8px;
-      padding: 4px 6px;
-      gap: 4px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+      border-radius: 9999px;
+      padding: 5px 10px;
+      gap: 5px;
+      position: relative;
+    }
+
+    .wm-existing-menu .wm-swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .wm-existing-rainbow-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .wm-existing-rainbow-wrap .wm-dock-rainbow {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .wm-existing-rainbow-wrap .wm-dock-rainbow.active {
+      box-shadow: 0 0 0 1.5px #181a20, 0 0 0 3.5px #ffffff !important;
+    }
+
+    .wm-existing-rainbow-wrap .wm-color-picker-popover {
+      bottom: calc(100% + 12px);
+      right: -115px;
+      box-shadow: none;
+    }
+
+    .wm-existing-rainbow-wrap .wm-color-picker-popover::after {
+      right: 120px;
     }
 
     .wm-existing-menu .wm-action-btn {
@@ -480,8 +518,8 @@
       align-items: center;
       background: #181a20;
       border: 1px solid #2e333d;
-      border-radius: 10px;
-      padding: 6px 10px;
+      border-radius: 9999px;
+      padding: 6px 12px;
       gap: 8px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
       animation: wmFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -509,9 +547,10 @@
     }
 
     .wm-dock-swatch {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      flex-shrink: 0;
       cursor: pointer;
       position: relative;
       transform: none !important;
@@ -523,7 +562,7 @@
     }
 
     .wm-dock-swatch.active {
-      box-shadow: 0 0 0 2px #181a20, 0 0 0 4.5px #ffffff;
+      box-shadow: 0 0 0 2px #181a20, 0 0 0 4px #ffffff;
       transform: none !important;
       z-index: 2;
     }
@@ -532,7 +571,8 @@
     .wm-dock-rainbow {
       width: 26px;
       height: 26px;
-      border-radius: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
       cursor: pointer;
       background: conic-gradient(from 180deg at 50% 50%, #f43f5e, #f97316, #eab308, #22c55e, #06b6d4, #3b82f6, #a855f7, #ec4899, #f43f5e);
       border: 1px solid rgba(255, 255, 255, 0.35);
@@ -545,24 +585,25 @@
     }
 
     .wm-dock-rainbow.active {
-      box-shadow: 0 0 0 2px #181a20, 0 0 0 4.5px #ffffff !important;
+      box-shadow: 0 0 0 2px #181a20, 0 0 0 4px #ffffff !important;
       transform: none !important;
       z-index: 2;
     }
 
-    /* --- Custom Color Picker Popover (Image 2) --- */
+    /* --- Custom Color Picker Popover --- */
     .wm-color-picker-popover {
       position: absolute;
       bottom: calc(100% + 14px);
       right: 0;
-      width: 270px;
+      width: 288px;
       background: #181a20;
       border: 1px solid #2e333d;
       border-radius: 12px;
       box-shadow: 0 14px 40px rgba(0, 0, 0, 0.75);
       padding: 12px;
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
+      align-items: stretch;
       gap: 10px;
       z-index: 2147483647;
       user-select: none;
@@ -585,50 +626,25 @@
       transform: rotate(45deg);
     }
 
-    .wm-cp-header {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding-bottom: 2px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .wm-cp-tab {
-      font-size: 12px;
-      font-weight: 600;
-      color: #ffffff;
-      cursor: default;
-      padding-bottom: 6px;
-      position: relative;
-    }
-
-    .wm-cp-tab.active::after {
-      content: '';
-      position: absolute;
-      bottom: -1px;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: #a855f7; /* Vibrant purple line matching Image 2 */
-      border-radius: 1px;
-    }
-
-    /* 7 Main Colors Row */
+    /* 7 Main Colors Vertical Column (Left Side) */
     .wm-cp-main-colors {
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      gap: 5px;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .wm-cp-main-swatch {
-      flex: 1;
+      width: 20px;
       height: 20px;
-      border-radius: 4px;
+      border-radius: 50%;
       cursor: pointer;
       border: 1px solid rgba(255, 255, 255, 0.2);
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
       position: relative;
+      flex-shrink: 0;
       transition: border-color 0.12s ease;
     }
 
@@ -641,13 +657,20 @@
       box-shadow: 0 0 0 1.5px #a855f7, 0 2px 6px rgba(0,0,0,0.5);
     }
 
+    .wm-cp-right-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
     /* 2D Shade Area (Saturation & Value) */
     .wm-cp-shade-area {
       position: relative;
       width: 100%;
       height: 120px;
       border-radius: 8px;
-      overflow: hidden;
       cursor: crosshair;
       background-color: #ef4444;
       border: 1px solid rgba(255, 255, 255, 0.1);
@@ -657,12 +680,14 @@
     .wm-cp-shade-white {
       position: absolute;
       top: 0; left: 0; right: 0; bottom: 0;
+      border-radius: 7px;
       background: linear-gradient(to right, #ffffff, rgba(255, 255, 255, 0));
     }
 
     .wm-cp-shade-black {
       position: absolute;
       top: 0; left: 0; right: 0; bottom: 0;
+      border-radius: 7px;
       background: linear-gradient(to top, #000000, rgba(0, 0, 0, 0));
     }
 
@@ -729,9 +754,10 @@
       align-items: center;
       background: #111317;
       border: 1px solid #374151;
-      border-radius: 6px;
-      padding: 0 8px;
+      border-radius: 9999px;
+      padding: 0 12px;
       height: 30px;
+      min-width: 0;
     }
 
     .wm-cp-hash {
@@ -759,7 +785,7 @@
     .wm-cp-eyedropper {
       width: 30px;
       height: 30px;
-      border-radius: 6px;
+      border-radius: 50%;
       background: #232832;
       border: 1px solid #374151;
       color: #d1d5db;
@@ -859,12 +885,28 @@
   // Load Saved Settings
   async function loadSettings() {
     try {
-      const data = await chrome.storage.local.get([SETTINGS_KEY, 'penModeActive', 'highlightsVisible', 'customPenColor', 'isRainbowCustomActive']);
+      const data = await chrome.storage.local.get([
+        SETTINGS_KEY,
+        'penModeActive',
+        'highlightsVisible',
+        'customPenColor',
+        'isRainbowCustomActive',
+        'activePenColorIndex',
+        'activeHighlightColor',
+        'activeHighlightTextColor'
+      ]);
       if (data && data[SETTINGS_KEY]) {
         const s = data[SETTINGS_KEY];
         if (s.defaultColor) currentActiveColor = s.defaultColor;
         if (s.defaultTextColor) currentActiveTextColor = s.defaultTextColor;
         if (s.enabled !== undefined) isExtensionEnabled = s.enabled;
+      }
+      if (data && data.activeHighlightColor) {
+        currentActiveColor = data.activeHighlightColor;
+        currentActiveTextColor = data.activeHighlightTextColor || getContrastTextColor(data.activeHighlightColor);
+      }
+      if (data && typeof data.activePenColorIndex === 'number') {
+        activePenColorIndex = data.activePenColorIndex;
       }
       if (data && data.customPenColor) {
         customPickerColor = data.customPenColor;
@@ -1016,7 +1058,13 @@
   }
 
   // --- Create Color Picker Popover Component (Image 2) ---
-  function createColorPickerPopover() {
+  function createColorPickerPopover(options = {}) {
+    const {
+      initialColor = customPickerColor,
+      onColorChange = null,
+      persistPenMode = true
+    } = options;
+
     const popover = document.createElement('div');
     popover.className = 'wm-color-picker-popover';
     popover.addEventListener('pointerdown', (e) => e.stopPropagation());
@@ -1024,20 +1072,12 @@
     popover.addEventListener('click', (e) => e.stopPropagation());
 
     // Current color HSV state
-    const initialHsv = hexToHsv(customPickerColor);
+    const initialHsv = hexToHsv(initialColor);
     let h = initialHsv.h;
     let s = initialHsv.s;
     let v = initialHsv.v;
 
-    // 1. Header Tab
-    const header = document.createElement('div');
-    header.className = 'wm-cp-header';
-    header.innerHTML = `
-      <div class="wm-cp-tab active">Solid color</div>
-    `;
-    popover.appendChild(header);
-
-    // 2. The 7 Main Colors Row (User Request: السبعة ألوان الرئيسية)
+    // 1. The 7 Main Colors Vertical Column (Left Side)
     const mainColorsRow = document.createElement('div');
     mainColorsRow.className = 'wm-cp-main-colors';
     
@@ -1061,7 +1101,11 @@
     });
     popover.appendChild(mainColorsRow);
 
-    // 3. 2D Shade Area (Saturation & Brightness / Shades)
+    // Right Panel (Shade Area + Hue Slider + Footer)
+    const rightPanel = document.createElement('div');
+    rightPanel.className = 'wm-cp-right-panel';
+
+    // 2. 2D Shade Area (Saturation & Brightness / Shades)
     const shadeArea = document.createElement('div');
     shadeArea.className = 'wm-cp-shade-area';
     shadeArea.innerHTML = `
@@ -1070,22 +1114,28 @@
       <div class="wm-cp-shade-handle"></div>
     `;
     const shadeHandle = shadeArea.querySelector('.wm-cp-shade-handle');
-    popover.appendChild(shadeArea);
+    rightPanel.appendChild(shadeArea);
 
-    // 4. Hue Slider
+    // 3. Hue Slider
     const hueSlider = document.createElement('div');
     hueSlider.className = 'wm-cp-hue-slider';
     hueSlider.innerHTML = `<div class="wm-cp-hue-thumb"></div>`;
     const hueThumb = hueSlider.querySelector('.wm-cp-hue-thumb');
-    popover.appendChild(hueSlider);
+    rightPanel.appendChild(hueSlider);
 
-    // 5. Bottom Controls (Preview, Hex Input, Eyedropper)
+    // 4. Bottom Controls (Preview, Eyedropper Circle on Left of Capsule, Hex Capsule)
     const footer = document.createElement('div');
     footer.className = 'wm-cp-footer';
 
     const preview = document.createElement('div');
     preview.className = 'wm-cp-preview';
     footer.appendChild(preview);
+
+    const eyedropperBtn = document.createElement('button');
+    eyedropperBtn.className = 'wm-cp-eyedropper';
+    eyedropperBtn.title = 'Pick color from screen';
+    eyedropperBtn.innerHTML = ICONS.eyedropper;
+    footer.appendChild(eyedropperBtn);
 
     const hexWrap = document.createElement('div');
     hexWrap.className = 'wm-cp-hex-wrapper';
@@ -1096,13 +1146,8 @@
     const hexInput = hexWrap.querySelector('.wm-cp-hex-input');
     footer.appendChild(hexWrap);
 
-    const eyedropperBtn = document.createElement('button');
-    eyedropperBtn.className = 'wm-cp-eyedropper';
-    eyedropperBtn.title = 'Pick color from screen';
-    eyedropperBtn.innerHTML = ICONS.eyedropper;
-    footer.appendChild(eyedropperBtn);
-
-    popover.appendChild(footer);
+    rightPanel.appendChild(footer);
+    popover.appendChild(rightPanel);
 
     // Interactive Dragging on 2D Shade Area
     let isDraggingShade = false;
@@ -1180,6 +1225,18 @@
     });
 
     // Eyedropper
+    const localColorFallback = document.createElement('input');
+    localColorFallback.type = 'color';
+    localColorFallback.className = 'wm-custom-color-input';
+    popover.appendChild(localColorFallback);
+    localColorFallback.addEventListener('input', (e) => {
+      const parsed = hexToHsv(e.target.value);
+      h = parsed.h;
+      s = parsed.s;
+      v = parsed.v;
+      updateUI(true);
+    });
+
     eyedropperBtn.addEventListener('click', async (e) => {
       e.stopPropagation();
       if (window.EyeDropper) {
@@ -1194,16 +1251,21 @@
             updateUI(true);
           }
         } catch (_) {}
-      } else {
+      } else if (persistPenMode) {
         dockColorInput.click();
+      } else {
+        localColorFallback.value = hsvToHex(h, s, v);
+        localColorFallback.click();
       }
     });
 
     // Central UI Updater
-    function updateUI(updateInputVal = true) {
+    function updateUI(updateInputVal = true, notifyChange = true) {
       const hex = hsvToHex(h, s, v);
-      customPickerColor = hex;
-      isRainbowCustomActive = true;
+      if (persistPenMode) {
+        customPickerColor = hex;
+        isRainbowCustomActive = true;
+      }
 
       // Update 2D Shade background & handle
       shadeArea.style.backgroundColor = `hsl(${Math.round(h)}, 100%, 50%)`;
@@ -1230,16 +1292,22 @@
         }
       });
 
-      // Update Cursor and save
-      updatePenCursor();
-      chrome.storage.local.set({
-        customPenColor: hex,
-        isRainbowCustomActive: true
-      }).catch(() => {});
+      if (persistPenMode) {
+        // Update Cursor and save
+        updatePenCursor();
+        chrome.storage.local.set({
+          customPenColor: hex,
+          isRainbowCustomActive: true
+        }).catch(() => {});
+      }
+
+      if (notifyChange && typeof onColorChange === 'function') {
+        onColorChange(hex);
+      }
     }
 
-    // Initialize UI with initial color
-    updateUI(true);
+    // Initialize UI with initial color (without firing onColorChange on initial mount)
+    updateUI(true, false);
 
     return popover;
   }
@@ -1309,6 +1377,10 @@
         isRainbowCustomActive = false;
         activePenColorIndex = index;
         isColorPickerOpen = false;
+        chrome.storage.local.set({
+          activePenColorIndex: index,
+          isRainbowCustomActive: false
+        }).catch(() => {});
         renderPenDock();
         updatePenCursor();
       });
@@ -1323,6 +1395,7 @@
     bindAction(rainbow, () => {
       isRainbowCustomActive = true;
       isColorPickerOpen = !isColorPickerOpen;
+      chrome.storage.local.set({ isRainbowCustomActive: true }).catch(() => {});
       renderPenDock();
       updatePenCursor();
     });
@@ -1525,8 +1598,7 @@
     markerBtn.title = 'Highlight text directly';
     bindAction(markerBtn, () => {
       if (currentSelectionRange && currentSelectedText.trim().length > 0) {
-        const activeColorObj = getActivePenColor();
-        applyHighlight(activeColorObj.color, activeColorObj.text);
+        applyHighlight(currentActiveColor, currentActiveTextColor);
       }
       hideToolbar();
     });
@@ -1534,10 +1606,9 @@
 
     // 2. Color Palette & Options Button (Right Button - Beside Highlight Text)
     // ROLE: Large beautiful circle in the center with chosen color, clicking opens color palette!
-    const activeColor = getActivePenColor().color;
     const colorBtn = document.createElement('button');
     colorBtn.className = `wm-toolbar-color-circle-btn ${showPopover ? 'active' : ''}`;
-    colorBtn.style.backgroundColor = activeColor;
+    colorBtn.style.backgroundColor = currentActiveColor;
     colorBtn.title = 'Color options';
     colorBtn.innerHTML = `<span class="wm-tooltip">Color options</span>`;
     bindAction(colorBtn, () => {
@@ -1613,28 +1684,72 @@
   }
 
   // Render the Existing Highlight Actions Menu (when clicking a highlighted mark)
-  function renderExistingHighlightMenu(highlightId, highlightElement) {
+  function renderExistingHighlightMenu(highlightId, highlightElement, showColorPicker = false) {
     container.innerHTML = '';
     container.appendChild(customColorInput);
 
     const menu = document.createElement('div');
     menu.className = 'wm-existing-menu';
 
-    // Color Swatches mini-bar to change color
-    PALETTE_ROW_1.slice(0, 4).forEach(item => {
+    const currentColorHex = (
+      (highlightElement && (highlightElement.dataset.webMarkerColor || highlightElement.style.backgroundColor)) ||
+      ''
+    ).toLowerCase();
+
+    let matchedMainColor = false;
+    const swatchEls = [];
+
+    // 7 Rainbow Main Color Swatches
+    CP_MAIN_COLORS.forEach(item => {
+      const isMatch = currentColorHex === item.hex.toLowerCase();
+      if (isMatch) matchedMainColor = true;
+
       const swatch = document.createElement('div');
-      swatch.className = 'wm-swatch';
+      swatch.className = `wm-swatch ${!showColorPicker && isMatch ? 'active' : ''}`;
       swatch.style.width = '20px';
       swatch.style.height = '20px';
-      swatch.style.backgroundColor = item.color;
+      swatch.style.backgroundColor = item.hex;
       swatch.title = item.name;
+      swatch.dataset.hex = item.hex.toLowerCase();
       swatch.addEventListener('mousedown', (e) => {
         e.preventDefault();
         e.stopPropagation();
-        updateHighlightColor(highlightId, item.color, item.text);
+        updateHighlightColor(highlightId, item.hex, getContrastTextColor(item.hex), true);
       });
       menu.appendChild(swatch);
+      swatchEls.push(swatch);
     });
+
+    // 8th Option: Rainbow Button -> Opens "Solid color" Picker Popover
+    const rainbowWrap = document.createElement('div');
+    rainbowWrap.className = 'wm-existing-rainbow-wrap';
+
+    const rainbowBtn = document.createElement('div');
+    rainbowBtn.className = `wm-dock-rainbow ${showColorPicker || (!matchedMainColor && currentColorHex) ? 'active' : ''}`;
+    rainbowBtn.title = 'Solid color & custom shades';
+    rainbowBtn.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      renderExistingHighlightMenu(highlightId, highlightElement, !showColorPicker);
+    });
+    rainbowWrap.appendChild(rainbowBtn);
+
+    if (showColorPicker) {
+      const pickerPopover = createColorPickerPopover({
+        initialColor: highlightElement?.dataset?.webMarkerColor || '#ef4444',
+        persistPenMode: false,
+        onColorChange: (hex) => {
+          const cleanHex = hex.toLowerCase();
+          swatchEls.forEach(sw => {
+            sw.classList.toggle('active', sw.dataset.hex === cleanHex);
+          });
+          updateHighlightColor(highlightId, hex, getContrastTextColor(hex), false);
+        }
+      });
+      rainbowWrap.appendChild(pickerPopover);
+    }
+
+    menu.appendChild(rainbowWrap);
 
     // Copy Button
     const copyBtn = document.createElement('button');
@@ -1694,8 +1809,9 @@
       // Place below selection if near top of page
       top = rect.bottom + scrollY + 12;
     }
-    if (left + 230 > window.innerWidth + scrollX) {
-      left = window.innerWidth + scrollX - 240;
+    const estimatedWidth = activeHighlightElement ? 380 : 230;
+    if (left + estimatedWidth > window.innerWidth + scrollX) {
+      left = window.innerWidth + scrollX - estimatedWidth - 10;
     }
     if (left < scrollX + 10) {
       left = scrollX + 10;
@@ -1713,13 +1829,18 @@
   }
 
   // --- Color Picker Event ---
-  const onCustomColor = (e) => {
+  customColorInput.addEventListener('input', (e) => {
+    const hex = e.target.value;
+    currentActiveColor = hex;
+    currentActiveTextColor = getContrastTextColor(hex);
+    const circleBtn = container.querySelector('.wm-toolbar-color-circle-btn');
+    if (circleBtn) circleBtn.style.backgroundColor = hex;
+  });
+  customColorInput.addEventListener('change', (e) => {
     const hex = e.target.value;
     const textColor = getContrastTextColor(hex);
     applyHighlight(hex, textColor);
-  };
-  customColorInput.addEventListener('input', onCustomColor);
-  customColorInput.addEventListener('change', onCustomColor);
+  });
 
   // --- Highlighting Algorithm ---
 
@@ -1731,6 +1852,10 @@
 
     currentActiveColor = color;
     currentActiveTextColor = textColor;
+    chrome.storage.local.set({
+      activeHighlightColor: color,
+      activeHighlightTextColor: textColor
+    }).catch(() => {});
 
     const highlightId = 'wm_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
     const range = currentSelectionRange;
@@ -1776,6 +1901,10 @@
         acceptNode(node) {
           if (!range.intersectsNode(node)) return NodeFilter.FILTER_REJECT;
           if (!node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+          const parentTag = node.parentElement ? node.parentElement.tagName : '';
+          if (parentTag === 'SCRIPT' || parentTag === 'STYLE' || parentTag === 'NOSCRIPT' || parentTag === 'TEXTAREA' || parentTag === 'INPUT') {
+            return NodeFilter.FILTER_REJECT;
+          }
           return NodeFilter.FILTER_ACCEPT;
         }
       });
@@ -1892,13 +2021,9 @@
     }
   }
 
-  async function updateHighlightColor(highlightId, newColor, newTextColor) {
-    const marks = document.querySelectorAll(`[data-web-marker-id="${highlightId}"]`);
-    marks.forEach(mark => {
-      mark.style.setProperty('background-color', newColor, 'important');
-      mark.style.setProperty('color', newTextColor, 'important');
-    });
+  let colorSaveTimer = null;
 
+  async function persistHighlightColor(highlightId, newColor, newTextColor) {
     try {
       const pageKey = getPageKey();
       const stored = await chrome.storage.local.get(pageKey);
@@ -1912,8 +2037,32 @@
     } catch (e) {
       console.error('Web Marker: Update color failed', e);
     }
+  }
 
-    hideToolbar();
+  async function updateHighlightColor(highlightId, newColor, newTextColor, closeAfter = true) {
+    const marks = document.querySelectorAll(`[data-web-marker-id="${highlightId}"]`);
+    marks.forEach(mark => {
+      mark.dataset.webMarkerColor = newColor;
+      mark.dataset.webMarkerTextColor = newTextColor;
+      mark.dataset.savedBg = newColor;
+      mark.dataset.savedColor = newTextColor;
+      mark.style.setProperty('background-color', newColor, 'important');
+      mark.style.setProperty('color', newTextColor, 'important');
+    });
+
+    if (closeAfter) {
+      if (colorSaveTimer) {
+        clearTimeout(colorSaveTimer);
+        colorSaveTimer = null;
+      }
+      await persistHighlightColor(highlightId, newColor, newTextColor);
+      hideToolbar();
+    } else {
+      if (colorSaveTimer) clearTimeout(colorSaveTimer);
+      colorSaveTimer = setTimeout(() => {
+        persistHighlightColor(highlightId, newColor, newTextColor);
+      }, 120);
+    }
   }
 
   async function deleteHighlightById(highlightId) {
@@ -1987,34 +2136,109 @@
   }
 
   function restoreSingleHighlight(h) {
-    // Search text nodes for match
     const body = document.body;
     if (!body) return;
 
-    const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT, null);
-    let node;
-    const targetText = h.text || (h.text && h.text.trim());
-    if (!targetText) return;
+    const targetText = h.text || '';
+    if (!targetText.trim()) return;
 
-    while ((node = walker.nextNode())) {
-      if (node.parentElement && node.parentElement.closest('.web-marker-highlight')) {
-        continue;
+    const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const parent = node.parentElement;
+        if (!parent) return NodeFilter.FILTER_REJECT;
+        if (parent.closest('.web-marker-highlight')) return NodeFilter.FILTER_REJECT;
+        const tag = parent.tagName;
+        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'TEXTAREA' || tag === 'INPUT') {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
       }
-      const content = node.textContent;
-      const index = content.indexOf(targetText);
+    });
 
-      if (index !== -1) {
-        // Simple match found in single text node
-        try {
-          const range = document.createRange();
-          range.setStart(node, index);
-          range.setEnd(node, index + targetText.length);
-          wrapRangeWithHighlight(range, h.id, h.color, h.textColor || getContrastTextColor(h.color));
-          break;
-        } catch (e) {
-          // Continue searching
+    const nodeSegments = [];
+    let fullText = '';
+    let node;
+    while ((node = walker.nextNode())) {
+      const len = node.textContent.length;
+      if (len === 0) continue;
+      nodeSegments.push({ node, start: fullText.length, end: fullText.length + len });
+      fullText += node.textContent;
+    }
+
+    if (!fullText) return;
+
+    // Find all occurrences and pick the best match using prefix/suffix context
+    const matches = [];
+    let searchFrom = 0;
+    while (searchFrom <= fullText.length - targetText.length) {
+      const idx = fullText.indexOf(targetText, searchFrom);
+      if (idx === -1) break;
+      matches.push(idx);
+      searchFrom = idx + 1;
+    }
+
+    if (matches.length === 0) return;
+
+    let bestIndex = matches[0];
+    if (matches.length > 1 && (h.prefix || h.suffix)) {
+      let bestScore = -1;
+      const expectedPrefix = h.prefix || '';
+      const expectedSuffix = h.suffix || '';
+
+      for (const idx of matches) {
+        let score = 0;
+        if (expectedPrefix) {
+          const actualPrefix = fullText.slice(Math.max(0, idx - expectedPrefix.length), idx);
+          for (let i = 1; i <= Math.min(actualPrefix.length, expectedPrefix.length); i++) {
+            if (actualPrefix[actualPrefix.length - i] === expectedPrefix[expectedPrefix.length - i]) {
+              score++;
+            } else {
+              break;
+            }
+          }
+        }
+        if (expectedSuffix) {
+          const afterIdx = idx + targetText.length;
+          const actualSuffix = fullText.slice(afterIdx, afterIdx + expectedSuffix.length);
+          for (let i = 0; i < Math.min(actualSuffix.length, expectedSuffix.length); i++) {
+            if (actualSuffix[i] === expectedSuffix[i]) {
+              score++;
+            } else {
+              break;
+            }
+          }
+        }
+        if (score > bestScore) {
+          bestScore = score;
+          bestIndex = idx;
         }
       }
+    }
+
+    const matchStart = bestIndex;
+    const matchEnd = bestIndex + targetText.length;
+
+    let startSeg = null;
+    let endSeg = null;
+    for (const seg of nodeSegments) {
+      if (!startSeg && seg.end > matchStart) {
+        startSeg = seg;
+      }
+      if (seg.end >= matchEnd) {
+        endSeg = seg;
+        break;
+      }
+    }
+
+    if (!startSeg || !endSeg) return;
+
+    try {
+      const range = document.createRange();
+      range.setStart(startSeg.node, matchStart - startSeg.start);
+      range.setEnd(endSeg.node, matchEnd - endSeg.start);
+      wrapRangeWithHighlight(range, h.id, h.color, h.textColor || getContrastTextColor(h.color));
+    } catch (e) {
+      // Ignore invalid range on mutated DOM
     }
   }
 
@@ -2122,22 +2346,23 @@
 
   // Close toolbar and color picker popover when clicking outside
   document.addEventListener('pointerdown', (e) => {
+    const path = e.composedPath ? e.composedPath() : [];
+
     // If color picker popover is open, close when clicking outside penDock
     if (isColorPickerOpen) {
-      const path = e.composedPath ? e.composedPath() : [];
       if (!path.includes(penDock) && !penDock.contains(e.target)) {
         isColorPickerOpen = false;
         renderPenDock();
       }
     }
 
-    if (e.target === hostElement || hostElement.contains(e.target)) return;
-    if (e.target.classList && e.target.classList.contains('web-marker-highlight')) return;
+    if (e.target === hostElement || hostElement.contains(e.target) || path.includes(hostElement)) return;
+    if (e.target && e.target.classList && e.target.classList.contains('web-marker-highlight')) return;
 
-    // Dismiss if clicked outside
-    if (!currentSelectionRange && !activeHighlightElement) {
-      hideToolbar();
-    }
+    // Dismiss toolbar when clicking outside
+    hideToolbar();
+    currentSelectionRange = null;
+    currentSelectedText = '';
   }, true);
 
   // Keyboard shortcut listener (Alt+S, 1-5 for Pen Dock, Esc to exit)
@@ -2152,12 +2377,16 @@
 
     // Direct Pen Mode shortcuts
     if (isPenModeActive) {
-      if (e.key >= '1' && e.key <= '5') {
+      if (e.key >= '1' && e.key <= '7') {
         const idx = parseInt(e.key, 10) - 1;
         if (idx >= 0 && idx < PEN_DOCK_COLORS.length) {
           isRainbowCustomActive = false;
           isColorPickerOpen = false;
           activePenColorIndex = idx;
+          chrome.storage.local.set({
+            activePenColorIndex: idx,
+            isRainbowCustomActive: false
+          }).catch(() => {});
           renderPenDock();
           updatePenCursor();
         }

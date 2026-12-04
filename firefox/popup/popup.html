@@ -11,47 +11,15 @@
     <!-- Page Info & Stats -->
     <section class="wm-stats-bar">
       <div class="wm-stat-item">
-        <span class="wm-stat-label">Highlights on this page:</span>
+        <img src="../icons/icon-32.png" alt="Web Marker" class="wm-brand-logo">
+        <span class="wm-brand-title">Web Marker</span>
         <span class="wm-stat-count" id="highlightCount">0</span>
       </div>
       <div class="wm-stats-actions">
-        <button id="exportBtn" class="wm-icon-btn" title="Export highlights as Markdown">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="7 10 12 15 17 10"/>
-            <line x1="12" y1="15" x2="12" y2="3"/>
-          </svg>
-        </button>
-        <button id="clearAllBtn" class="wm-icon-btn danger" title="Clear all highlights on this page">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="3 6 5 6 21 6"/>
-            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
-          </svg>
-        </button>
-      </div>
-    </section>
-
-    <!-- Highlights List -->
-    <main class="wm-content">
-      <div id="highlightsList" class="wm-highlights-list">
-        <!-- Rendered dynamically -->
-      </div>
-      <div id="emptyState" class="wm-empty-state">
-        <h3>No highlights yet</h3>
-        <p>Select any text on this webpage and click the highlighter marker to color it!</p>
-      </div>
-    </main>
-
-    <!-- Footer with Shortcut & Two Square Action Buttons -->
-    <footer class="wm-footer">
-      <div class="wm-shortcut-hint">
-        <span class="wm-kbd">Alt</span> + <span class="wm-kbd">S</span> to highlight
-      </div>
-      <div class="wm-footer-actions">
-        <!-- Yellow Square: Direct Pen Mode Button -->
+        <!-- Direct Pen Mode Button (Material Symbols: draw) -->
         <button class="wm-square-btn wm-btn-yellow" id="footerPenBtn" title="Direct Pen Mode (Click to highlight on webpage)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 13.5 L7.5 11 M5 13.5 L5 17.5 L9 17.5 L11.5 15 M7.5 11 L11.5 15 M7.5 11 L13 5.5 M11.5 15 L17 9.5"/>
+          <svg viewBox="0 -960 960 960" fill="currentColor">
+            <path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h357l-80 80H200v560h560v-277l80-80v357q0 33-23.5 56.5T760-120H200Zm280-360ZM360-360v-170l367-367q12-12 27-18t30-6q16 0 30.5 6t26.5 18l56 57q11 12 17 26.5t6 29.5q0 15-5.5 29.5T845-730L478-360H360Zm540-540-56-56 56 56ZM440-440h56l232-232-28-28-28-28-232 232v56Z"/>
           </svg>
         </button>
         <!-- Eye Square: Toggle Highlights Visibility -->
@@ -67,8 +35,29 @@
             <line x1="1" y1="1" x2="23" y2="23"/>
           </svg>
         </button>
+        <button id="exportBtn" class="wm-icon-btn" title="Export highlights as Markdown">
+          <svg viewBox="0 -960 960 960" fill="currentColor">
+            <path d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"/>
+          </svg>
+        </button>
+        <button id="clearAllBtn" class="wm-icon-btn danger" title="Clear all highlights on this page">
+          <svg viewBox="0 -960 960 960" fill="currentColor">
+            <path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"/>
+          </svg>
+        </button>
       </div>
-    </footer>
+    </section>
+
+    <!-- Highlights List -->
+    <main class="wm-content">
+      <div id="highlightsList" class="wm-highlights-list">
+        <!-- Rendered dynamically -->
+      </div>
+      <div id="emptyState" class="wm-empty-state">
+        <h3>No highlights yet</h3>
+        <p>Select any text on this webpage and click the highlighter marker to color it!</p>
+      </div>
+    </main>
   </div>
 
   <script src="popup.js"></script>
